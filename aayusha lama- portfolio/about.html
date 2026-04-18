@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aayusha Lama — About</title>
+
+  <!-- EXTERNAL CSS -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- INTERNAL CSS -->
+  <style>
+    /* ── Hero ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 5rem;
+      align-items: center;
+      min-height: 80vh;
+      position: relative;
+    }
+
+    /* Background glow orbs */
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(176,108,244,0.18) 0%, transparent 70%);
+      top: -100px; left: -150px;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(240,98,146,0.12) 0%, transparent 70%);
+      top: 100px; right: -100px;
+    }
+
+    /* ── Left Text ── */
+    .hero-left { position: relative; z-index: 2; }
+
+    .greeting {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .greeting::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--purple);
+    }
+
+    .hero-name {
+      font-family: var(--ff-display);
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      font-weight: 700;
+      line-height: 1.0;
+      margin-bottom: 0.5rem;
+    }
+
+    .name-plain { color: var(--white); display: block; }
+
+    .name-gradient {
+      display: block;
+      background: linear-gradient(135deg, #b06cf4 0%, #f06292 50%, #f8a5c2 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+
+    .hero-role {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--pink);
+      letter-spacing: 0.08em;
+      margin: 1.25rem 0 1.75rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .role-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--pink);
+      animation: pulse-ring 1.5s ease-out infinite;
+      flex-shrink: 0;
+    }
+
+    .hero-bio {
+      font-size: 1rem;
+      line-height: 1.95;
+      color: var(--text);
+      max-width: 500px;
+      margin-bottom: 2rem;
+    }
+
+    /* Motto */
+    .motto {
+      position: relative;
+      padding: 1.25rem 1.5rem 1.25rem 2rem;
+      border-left: 2px solid var(--purple);
+      background: rgba(176,108,244,0.05);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      margin-bottom: 2.5rem;
+    }
+    .motto p {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--white);
+      line-height: 1.6;
+    }
+    .motto cite {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      letter-spacing: 0.1em;
+      font-style: normal;
+    }
+
+    /* CTA buttons */
+    .hero-ctas {
+      display: flex; flex-wrap: wrap; gap: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Social pill links */
+    .socials {
+      display: flex; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .social-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 0.95rem;
+      border: 1px solid var(--border2);
+      border-radius: 50px;
+      font-size: 0.75rem; font-weight: 500;
+      color: var(--muted);
+      transition: all 0.3s var(--ease);
+    }
+    .social-pill:hover {
+      color: var(--purple);
+      border-color: var(--purple);
+      background: rgba(176,108,244,0.08);
+    }
+
+    /* ── Right: Avatar Column ── */
+    .hero-right {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+    }
+
+    /* Rotating ring around avatar */
+    .avatar-ring-wrap {
+      position: relative;
+      width: 300px; height: 300px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .ring-outer {
+      position: absolute; inset: -18px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(176,108,244,0.35);
+      animation: spin-slow 18s linear infinite;
+    }
+    .ring-outer::before {
+      content: '✦';
+      position: absolute; top: -8px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px; color: var(--purple);
+    }
+
+    .ring-inner {
+      position: absolute; inset: -6px;
+      border-radius: 50%;
+      border: 1px solid rgba(240,98,146,0.2);
+    }
+
+    /* Avatar circle */
+    .avatar-circle {
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid transparent;
+      background: linear-gradient(var(--bg2), var(--bg2)) padding-box,
+                  var(--grad-main) border-box;
+      animation: float 5s ease-in-out infinite;
+      box-shadow:
+        0 0 60px rgba(176,108,244,0.25),
+        0 0 120px rgba(176,108,244,0.1);
+      position: relative;
+    }
+
+    .avatar-circle svg { width: 100%; height: 100%; display: block; }
+
+    /* Floating badges */
+    .badge {
+      position: absolute;
+      background: rgba(13,10,26,0.85);
+      border: 1px solid var(--border2);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 0.5rem 0.9rem;
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.72rem; font-weight: 500;
+      color: var(--white);
+      white-space: nowrap;
+    }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+    .badge-1 { top: 20px; right: -30px; animation: float 4s ease-in-out infinite; }
+    .badge-2 { bottom: 40px; left: -40px; animation: float 4.5s ease-in-out 0.5s infinite; }
+    .badge-3 { bottom: -10px; right: 10px; animation: float 3.8s ease-in-out 1s infinite; }
+
+    /* Name + location under avatar */
+    .avatar-caption { text-align: center; }
+    .avatar-caption strong {
+      display: block;
+      font-family: var(--ff-display);
+      font-size: 1.15rem;
+      color: var(--white);
+    }
+    .avatar-caption span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── Stats Row ── */
+    .stats-section {
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+    .stat-cell {
+      background: var(--surface);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .stat-cell:hover { background: var(--surface2); }
+
+    .stat-num {
+      font-family: var(--ff-display);
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: var(--grad-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-right { order: -1; }
+      .avatar-ring-wrap { width: 240px; height: 240px; }
+      .avatar-circle { width: 220px; height: 220px; }
+      .badge-1 { right: -10px; }
+      .badge-2 { left: -10px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="about.html" class="nav-logo">Aayusha Lama</a>
+      <ul class="nav-links">
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="interests.html">Interests</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page">
+
+    <div class="hero">
+      <!-- Bg orbs -->
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+
+      <!-- LEFT -->
+      <div class="hero-left">
+        <p class="greeting fade-up">Hello, world</p>
+
+        <h1 class="hero-name fade-up d1">
+          <span class="name-plain">I'm</span>
+          <span class="name-gradient">Aayusha Lama</span>
+        </h1>
+
+        <!-- INLINE STYLE: unique glow effect for role -->
+        <p class="hero-role fade-up d2" style="filter: drop-shadow(0 0 12px rgba(240,98,146,0.5));">
+          <span class="role-dot"></span>
+          Web Developer &amp; Creative Coder
+        </p>
+
+        <p class="hero-bio fade-up d3">
+          I'm a passionate web developer from Kathmandu, Nepal 🇳🇵 — 
+          obsessed with crafting beautiful, meaningful digital experiences.
+          I turn code into art, one line at a time, blending clean structure 
+          with stunning visual design.
+        </p>
+
+        <blockquote class="motto fade-up d3">
+          <p>"Design is not just what it looks like — it's how it works and how it <em>feels</em>."</p>
+          <cite>— Aayusha's personal motto</cite>
+        </blockquote>
+
+        <div class="hero-ctas fade-up d4">
+          <a href="skills.html" class="btn">View My Skills →</a>
+          <a href="contact.html" class="btn btn-ghost">Get In Touch</a>
+        </div>
+
+        <div class="socials fade-up d5">
+          <a href="https://github.com" target="_blank" class="social-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="social-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a href="mailto:aayusha.lama@email.com" class="social-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Avatar -->
+      <div class="hero-right fade-up d2">
+        <div class="avatar-ring-wrap">
+          <div class="ring-outer"></div>
+          <div class="ring-inner"></div>
+
+          <div class="avatar-circle">
+            <!-- Beautiful illustrated SVG avatar for Aayusha -->
+            <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bgG" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#1a0d30"/>
+                  <stop offset="100%" style="stop-color:#0d0820"/>
+                </linearGradient>
+                <radialGradient id="glowG" cx="50%" cy="65%" r="45%">
+                  <stop offset="0%" style="stop-color:rgba(176,108,244,0.3)"/>
+                  <stop offset="100%" style="stop-color:transparent"/>
+                </radialGradient>
+                <linearGradient id="skinG" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#f0c8a0"/>
+                  <stop offset="100%" style="stop-color:#d4956a"/>
+                </linearGradient>
+                <linearGradient id="shirtG" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#b06cf4"/>
+                  <stop offset="100%" style="stop-color:#f06292"/>
+                </linearGradient>
+                <linearGradient id="hairG" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#1a0a28"/>
+                  <stop offset="100%" style="stop-color:#0d0618"/>
+                </linearGradient>
+                <filter id="glow-filter">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <!-- Background -->
+              <rect width="280" height="280" fill="url(#bgG)"/>
+              <ellipse cx="140" cy="200" rx="140" ry="130" fill="url(#glowG)"/>
+
+              <!-- Stars / sparkles -->
+              <circle cx="35" cy="45" r="1.5" fill="#f06292" opacity="0.7"/>
+              <circle cx="55" cy="28" r="1"   fill="#b06cf4" opacity="0.6"/>
+              <circle cx="230" cy="38" r="1.5" fill="#b06cf4" opacity="0.7"/>
+              <circle cx="250" cy="60" r="1"   fill="#f06292" opacity="0.5"/>
+              <circle cx="240" cy="25" r="2"   fill="#f8a5c2" opacity="0.4"/>
+              <text x="40" y="52" font-size="10" fill="#b06cf4" opacity="0.6">✦</text>
+              <text x="228" y="45" font-size="8" fill="#f06292" opacity="0.5">✦</text>
+
+              <!-- Shirt / body -->
+              <path d="M55,280 L55,235 Q70,210 95,205 Q140,250 185,205 Q210,210 225,235 L225,280 Z" fill="url(#shirtG)" opacity="0.95"/>
+
+              <!-- Collar detail -->
+              <path d="M110,205 Q140,230 170,205 L172,220 Q140,215 108,220 Z" fill="rgba(255,255,255,0.12)"/>
+
+              <!-- Neck -->
+              <rect x="123" y="190" width="34" height="30" rx="10" fill="url(#skinG)"/>
+
+              <!-- Head -->
+              <ellipse cx="140" cy="155" rx="65" ry="70" fill="url(#skinG)"/>
+
+              <!-- Hair — voluminous, dark and luxurious -->
+              <ellipse cx="140" cy="105" rx="70" ry="42" fill="url(#hairG)"/>
+
+              <!-- Hair top highlights -->
+              <path d="M80,120 Q95,82 140,85 Q185,82 200,120 Q185,88 140,92 Q95,88 80,120Z" fill="#2a1040" opacity="0.8"/>
+
+              <!-- Side hair flowing down -->
+              <path d="M75,130 Q55,175 58,240 Q72,225 80,195 Q84,165 84,145 Z" fill="url(#hairG)"/>
+              <path d="M205,130 Q225,175 222,240 Q208,225 200,195 Q196,165 196,145 Z" fill="url(#hairG)"/>
+
+              <!-- Hair highlight sheen -->
+              <path d="M105,100 Q130,88 155,96" stroke="rgba(176,108,244,0.25)" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+              <!-- Ears -->
+              <ellipse cx="75" cy="158" rx="9" ry="12" fill="#d4956a"/>
+              <ellipse cx="205" cy="158" rx="9" ry="12" fill="#d4956a"/>
+              <!-- Earrings -->
+              <circle cx="75" cy="170" r="4" fill="url(#shirtG)" filter="url(#glow-filter)"/>
+              <circle cx="205" cy="170" r="4" fill="url(#shirtG)" filter="url(#glow-filter)"/>
+
+              <!-- Eyes — large, expressive -->
+              <ellipse cx="114" cy="150" rx="15" ry="12" fill="white"/>
+              <ellipse cx="166" cy="150" rx="15" ry="12" fill="white"/>
+              <!-- Iris -->
+              <circle cx="116" cy="151" r="9" fill="#1a0830"/>
+              <circle cx="168" cy="151" r="9" fill="#1a0830"/>
+              <!-- Pupil shine -->
+              <circle cx="119" cy="148" r="3.5" fill="white"/>
+              <circle cx="171" cy="148" r="3.5" fill="white"/>
+              <circle cx="120" cy="149" r="1.5" fill="white" opacity="0.7"/>
+              <circle cx="172" cy="149" r="1.5" fill="white" opacity="0.7"/>
+              <!-- Purple iris detail -->
+              <circle cx="116" cy="151" r="5" fill="#4a2080" opacity="0.5"/>
+              <circle cx="168" cy="151" r="5" fill="#4a2080" opacity="0.5"/>
+
+              <!-- Eyelashes top -->
+              <path d="M99,144 Q107,136 114,141" stroke="#0d0618" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M118,138 Q125,133 130,139" stroke="#0d0618" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M152,139 Q158,133 165,138" stroke="#0d0618" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M166,141 Q173,136 181,144" stroke="#0d0618" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+              <!-- Eyebrows — arched and defined -->
+              <path d="M97,136 Q113,126 129,133" stroke="#1a0828" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M151,133 Q167,126 183,136" stroke="#1a0828" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+              <!-- Nose — delicate -->
+              <path d="M136,165 Q132,178 136,184 Q140,186 144,184 Q148,178 144,165" fill="#c07855" opacity="0.4"/>
+
+              <!-- Lips — full and pink -->
+              <path d="M118,198 Q130,207 152,198" fill="none" stroke="#c06080" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M119,195 Q128,190 140,192 Q152,190 161,195 Q152,205 140,207 Q128,205 119,195Z" fill="#e88aab" opacity="0.85"/>
+              <!-- Lip highlight -->
+              <path d="M128,192 Q135,189 142,192" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+              <!-- Cheeks -->
+              <ellipse cx="97" cy="178" rx="16" ry="10" fill="#f06292" opacity="0.2"/>
+              <ellipse cx="183" cy="178" rx="16" ry="10" fill="#f06292" opacity="0.2"/>
+
+              <!-- Bindi / tikka (cultural detail) -->
+              <circle cx="140" cy="122" r="3.5" fill="url(#shirtG)" filter="url(#glow-filter)" opacity="0.9"/>
+
+              <!-- Code laptop hint at bottom -->
+              <rect x="65" y="265" width="150" height="15" rx="4" fill="#2a1040"/>
+              <rect x="70" y="258" width="140" height="18" rx="3" fill="#1a0d30" stroke="rgba(176,108,244,0.3)" stroke-width="1"/>
+              <text x="140" y="271" text-anchor="middle" font-size="8" fill="#b06cf4" font-family="monospace" opacity="0.9">&lt;/&gt; aayusha.dev</text>
+            </svg>
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="badge badge-1">
+            <span class="badge-dot" style="background:#4ade80"></span>
+            Available for work
+          </div>
+          <div class="badge badge-2">
+            <!-- INLINE STYLE: pink accent for badge -->
+            <span style="font-size:1rem;">💻</span>
+            HTML &amp; CSS
+          </div>
+          <div class="badge badge-3">
+            <span style="font-size:1rem;">🇳🇵</span>
+            Kathmandu
+          </div>
+        </div>
+
+        <div class="avatar-caption">
+          <strong>Aayusha Lama</strong>
+          <span>Web Developer · Designer · Creator</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-section fade-up d4">
+      <div class="stats-grid">
+        <div class="stat-cell">
+          <span class="stat-num">3+</span>
+          <span class="stat-label">Years Coding</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-num">20+</span>
+          <span class="stat-label">Projects Done</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-num">5★</span>
+          <span class="stat-label">Client Rating</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Cups of Tea</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 <span>Aayusha Lama</span>. Crafted with 💜 &amp; lots of CSS.</p>
+  </footer>
+
+</body>
+</html>

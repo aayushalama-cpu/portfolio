@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aayusha Lama — Interests</title>
+
+  <!-- EXTERNAL CSS -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- INTERNAL CSS -->
+  <style>
+    .orb-a {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(240,98,146,0.12) 0%, transparent 70%);
+      top: -80px; left: -150px;
+    }
+    .orb-b {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(176,108,244,0.13) 0%, transparent 70%);
+      bottom: 100px; right: -100px;
+    }
+
+    .page-header { margin-bottom: 3.5rem; position: relative; z-index: 1; }
+    .page-header p { max-width: 520px; color: var(--muted); }
+
+    /* ── Bento-style hobbies grid ── */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 1.25rem;
+      position: relative; z-index: 1;
+      margin-bottom: 3rem;
+    }
+
+    /* Featured card spans 2 columns */
+    .bento-item.featured { grid-column: span 2; }
+
+    /* Hobby card */
+    .bento-item {
+      background: rgba(18,13,36,0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: border-color 0.4s, transform 0.4s var(--ease), box-shadow 0.4s;
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+    .bento-item:hover {
+      border-color: var(--border2);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(176,108,244,0.18);
+    }
+
+    /* Coloured top accent bar */
+    .bento-item::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .bento-item:hover::before { opacity: 1; }
+    .accent-purple::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+    .accent-pink::before   { background: linear-gradient(90deg, var(--pink), #f8a5c2); }
+    .accent-violet::before { background: linear-gradient(90deg, #7c3aed, var(--purple)); }
+    .accent-rose::before   { background: linear-gradient(90deg, #f43f5e, var(--pink)); }
+
+    /* Emoji banner */
+    .hobby-top {
+      padding: 1.75rem 1.75rem 0;
+      display: flex; align-items: flex-start; justify-content: space-between;
+    }
+    .hobby-emoji {
+      font-size: 2.5rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 16px rgba(176,108,244,0.5));
+    }
+    .hobby-badge {
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.25rem 0.65rem; border-radius: 50px;
+    }
+
+    .hobby-body { padding: 1rem 1.75rem 1.75rem; }
+    .hobby-title {
+      font-family: var(--ff-display);
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .hobby-desc {
+      font-size: 0.87rem; line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .hobby-link {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--purple);
+      transition: gap 0.25s, color 0.25s;
+    }
+    .hobby-link:hover { color: var(--pink); gap: 0.55rem; }
+
+    /* ── Featured: Web Design (large, 2 col) ── */
+    .featured-inner {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 0;
+      height: 100%;
+    }
+    .featured-text { padding: 2rem; }
+    .featured-visual {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      background: rgba(176,108,244,0.06);
+      border-left: 1px solid var(--border);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* ── Passion highlight section ── */
+    .passion-section {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+    .passion-cell {
+      background: var(--surface);
+      padding: 1.75rem;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .passion-cell:hover { background: var(--surface2); }
+    .passion-emoji { font-size: 2rem; display: block; margin-bottom: 0.6rem; }
+    .passion-label {
+      font-family: var(--ff-display);
+      font-size: 1rem; font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .passion-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+    @media (max-width: 900px) {
+      .bento { grid-template-columns: 1fr 1fr; }
+      .bento-item.featured { grid-column: span 2; }
+      .featured-inner { grid-template-columns: 1fr; }
+      .featured-visual { display: none; }
+      .passion-section { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .bento { grid-template-columns: 1fr; }
+      .bento-item.featured { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="about.html" class="nav-logo">Aayusha Lama</a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="interests.html" class="active">Interests</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+
+    <div class="page-header fade-up">
+      <span class="label">✦ Beyond the screen</span>
+      <h2>Interests &amp; Hobbies</h2>
+      <div class="divider"></div>
+      <p>The passions that fuel my creativity and keep me inspired every single day.</p>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="bento">
+
+      <!-- Featured: Web Design -->
+      <div class="bento-item featured accent-purple fade-up d1">
+        <div class="featured-inner">
+          <div class="featured-text">
+            <div class="hobby-top" style="padding: 0 0 1rem;">
+              <span class="hobby-emoji">🌐</span>
+              <!-- INLINE STYLE: gold "favourite" badge -->
+              <span class="hobby-badge" style="background:rgba(176,108,244,0.18); color:var(--purple); border:1px solid rgba(176,108,244,0.3);">⭐ Favourite</span>
+            </div>
+            <h3 class="hobby-title">Web Design &amp; CSS Art</h3>
+            <p class="hobby-desc">
+              My ultimate passion. There is something magical about transforming
+              plain text files into stunning, living web pages. I spend hours
+              obsessing over animations, colour palettes, and pixel-perfect layouts.
+              It never feels like work — it feels like painting.
+            </p>
+            <a href="skills.html" class="hobby-link">
+              See my skills →
+            </a>
+          </div>
+          <div class="featured-visual">💅</div>
+        </div>
+      </div>
+
+      <!-- Reading -->
+      <div class="bento-item accent-pink fade-up d2">
+        <div class="hobby-top">
+          <span class="hobby-emoji">📚</span>
+          <span class="hobby-badge" style="background:rgba(240,98,146,0.12); color:var(--pink); border:1px solid rgba(240,98,146,0.25);">Daily</span>
+        </div>
+        <div class="hobby-body">
+          <h3 class="hobby-title">Reading</h3>
+          <p class="hobby-desc">Tech books, self-improvement, and a dash of fiction. <em style="color:var(--pink);">Atomic Habits</em> changed how I think about growth.</p>
+        </div>
+      </div>
+
+      <!-- Nepal / Trekking -->
+      <div class="bento-item accent-violet fade-up d1">
+        <div class="hobby-top">
+          <span class="hobby-emoji">🏔️</span>
+          <span class="hobby-badge" style="background:rgba(124,58,237,0.12); color:#a78bfa; border:1px solid rgba(124,58,237,0.25);">🇳🇵 Nepal</span>
+        </div>
+        <div class="hobby-body">
+          <h3 class="hobby-title">Trekking &amp; Exploring</h3>
+          <p class="hobby-desc">Growing up surrounded by the Himalayas means I'm never far from breathtaking trails and rich culture.</p>
+          <a href="https://www.welcomenepal.com" target="_blank" class="hobby-link" style="color:#a78bfa;">Explore Nepal →</a>
+        </div>
+      </div>
+
+      <!-- Music -->
+      <div class="bento-item accent-rose fade-up d2">
+        <div class="hobby-top">
+          <span class="hobby-emoji">🎵</span>
+          <span class="hobby-badge" style="background:rgba(244,63,94,0.1); color:#fb7185; border:1px solid rgba(244,63,94,0.22);">Always on</span>
+        </div>
+        <div class="hobby-body">
+          <h3 class="hobby-title">Music</h3>
+          <p class="hobby-desc">Lo-fi playlists, Nepali folk music, and indie pop keep me in flow during late-night coding sessions.</p>
+        </div>
+      </div>
+
+      <!-- Photography -->
+      <div class="bento-item accent-purple fade-up d3">
+        <div class="hobby-top">
+          <span class="hobby-emoji">📷</span>
+          <span class="hobby-badge" style="background:rgba(176,108,244,0.12); color:var(--purple); border:1px solid rgba(176,108,244,0.25);">Visual</span>
+        </div>
+        <div class="hobby-body">
+          <h3 class="hobby-title">Photography</h3>
+          <p class="hobby-desc">Capturing everyday moments taught me composition and visual storytelling — skills that directly improve my web designs.</p>
+        </div>
+      </div>
+
+      <!-- Digital Art -->
+      <div class="bento-item accent-pink fade-up d3">
+        <div class="hobby-top">
+          <span class="hobby-emoji">🎨</span>
+          <!-- INLINE STYLE: warm rose badge -->
+          <span class="hobby-badge" style="background:rgba(248,165,194,0.1); color:var(--pink-light); border:1px solid rgba(248,165,194,0.22);">Creative</span>
+        </div>
+        <div class="hobby-body">
+          <h3 class="hobby-title">Drawing &amp; Digital Art</h3>
+          <p class="hobby-desc">Sketching UI wireframes by hand before touching code is a habit that makes my final designs significantly stronger.</p>
+        </div>
+      </div>
+
+    </div><!-- .bento -->
+
+    <!-- Passion highlight strip -->
+    <div class="passion-section fade-up d4">
+      <div class="passion-cell">
+        <span class="passion-emoji">🌸</span>
+        <p class="passion-label">Creativity</p>
+        <p class="passion-desc">Making beautiful things from nothing</p>
+      </div>
+      <div class="passion-cell">
+        <span class="passion-emoji">📖</span>
+        <p class="passion-label">Lifelong Learning</p>
+        <p class="passion-desc">Always exploring new skills and ideas</p>
+      </div>
+      <div class="passion-cell">
+        <span class="passion-emoji">🤍</span>
+        <p class="passion-label">Community</p>
+        <p class="passion-desc">Sharing knowledge and growing together</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 <span>Aayusha Lama</span>. Crafted with 💜 &amp; lots of CSS.</p>
+  </footer>
+
+</body>
+</html>
